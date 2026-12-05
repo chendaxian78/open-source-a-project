@@ -1,0 +1,7 @@
+interface:
+  display_name: "开源项目全流程"
+  short_description: "从项目体检到首个 Release 的全自动开源流水线"
+  default_prompt: "使用 $open-source-a-project 帮我完成……"
+
+policy:
+  allow_implicit_invocation: true

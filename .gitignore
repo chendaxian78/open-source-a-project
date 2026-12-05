@@ -1,0 +1,16 @@
+.opensource/
+OPEN_SOURCE_REPORT.md
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+__pycache__/
+node_modules/
+.venv/
+
+# --- added by open-source-a-project ---
+.env
+.env.*
+!.env.example
+dist/
+build/
