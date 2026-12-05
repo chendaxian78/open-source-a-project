@@ -91,8 +91,8 @@ echo "== 校验 =="
 git -C "$DIR" remote -v
 git -C "$DIR" branch -vv | sed -n '1,5p'
 if command -v python3 >/dev/null 2>&1; then
-  gh repo view "$TARGET" --json nameWithOwner,visibility,defaultBranchRef,url 2>/dev/null \
-    | python3 -c 'import json,sys; d=json.load(sys.stdin); print("仓库:",d.get("nameWithOwner")); print("可见性:",d.get("visibility")); print("默认分支:",(d.get("defaultBranchRef") or {}).get("name")); print("URL:",d.get("url"))' 2>/dev/null || gh repo view "$TARGET"
+  gh repo view "$TARGET" --json nameWithOwner,isPrivate,defaultBranchRef,url 2>/dev/null \
+    | python3 -c 'import json,sys; d=json.load(sys.stdin); print("仓库:",d.get("nameWithOwner")); print("可见性:","private" if d.get("isPrivate") else "public"); print("默认分支:",(d.get("defaultBranchRef") or {}).get("name")); print("URL:",d.get("url"))' 2>/dev/null || gh repo view "$TARGET"
 else
   gh repo view "$TARGET"
 fi
